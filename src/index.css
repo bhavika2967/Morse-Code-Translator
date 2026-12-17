@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #F3EBDD;
+    --surface-sand: #D9C8AF;
+    --surface-card: #EFE5D3;
+    --surface-input: #FAF7F0;
+    --accent-terracotta: #B66B50;
+    --accent-terracotta-hover: #A25A40;
+    --text-espresso: #332923;
+    --text-muted: #665448;
+    --border-warm: #C9B59B;
+  }
+
+  body {
+    background-color: #F3EBDD;
+    color: #332923;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-morse {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}

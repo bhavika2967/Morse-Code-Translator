@@ -1,0 +1,282 @@
+/* Warm Editorial / Vintage Modern Palette
+ * Main background: #F3EBDD (Warm ivory)
+ * Primary accent: #B66B50 (Muted terracotta)
+ * Main text: #332923 (Deep espresso)
+ * Secondary surfaces: #D9C8AF (Sand)
+ * Input surfaces: #FAF7F0 (Soft cream)
+ */
+
+.root-canvas {
+    -fx-background-color: #F3EBDD;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-text-fill: #332923;
+}
+
+.header-container {
+    -fx-background-color: #F3EBDD;
+}
+
+.app-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332923;
+}
+
+.app-subtitle {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-style: italic;
+    -fx-font-size: 14px;
+    -fx-text-fill: #665448;
+}
+
+.decorative-morse {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B66B50;
+}
+
+.direction-indicator {
+    -fx-font-size: 12px;
+    -fx-text-fill: #665448;
+}
+
+.editorial-divider .line {
+    -fx-border-color: #CBB89D;
+    -fx-border-width: 0.75px 0 0 0;
+}
+
+/* Workspace Cards */
+.workspace-card {
+    -fx-background-color: #EFE5D3;
+    -fx-border-color: #C9B59B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(51, 41, 35, 0.06), 10, 0, 0, 2);
+}
+
+.workspace-card-active {
+    -fx-border-color: #B66B50;
+    -fx-border-width: 1.5px;
+}
+
+.panel-heading {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332923;
+}
+
+.panel-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6F5D50;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4D3F36;
+}
+
+/* TextAreas */
+.editorial-textarea,
+.editorial-textarea-mono,
+.editorial-textarea-output {
+    -fx-background-color: #FAF7F0;
+    -fx-border-color: #C5B299;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #332923;
+    -fx-prompt-text-fill: #9A8879;
+    -fx-font-size: 14px;
+    -fx-padding: 6px;
+}
+
+.editorial-textarea-mono,
+.editorial-textarea-output {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}
+
+.editorial-textarea .content,
+.editorial-textarea-mono .content {
+    -fx-background-color: #FAF7F0;
+    -fx-background-radius: 5px;
+}
+
+.editorial-textarea-output .content {
+    -fx-background-color: #F7F1E5;
+    -fx-background-radius: 5px;
+}
+
+.editorial-textarea:focused,
+.editorial-textarea-mono:focused {
+    -fx-border-color: #B66B50;
+    -fx-border-width: 1.5px;
+}
+
+/* Action Bar & Buttons */
+.action-bar {
+    -fx-background-color: #D9C8AF;
+    -fx-border-color: #C4B094;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.primary-button {
+    -fx-background-color: #B66B50;
+    -fx-text-fill: #FAF7F0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 18px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #A25A40;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #8E4D36;
+}
+
+.secondary-button {
+    -fx-background-color: #FAF7F0;
+    -fx-text-fill: #332923;
+    -fx-border-color: #B8A389;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #EFE5D3;
+}
+
+.terracotta-outline-button {
+    -fx-background-color: #FAF7F0;
+    -fx-text-fill: #964D34;
+    -fx-border-color: #B66B50;
+    -fx-border-width: 1.25px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.terracotta-outline-button:hover {
+    -fx-background-color: #B66B50;
+    -fx-text-fill: #FAF7F0;
+}
+
+/* Feedback Banner */
+.feedback-info {
+    -fx-background-color: #FAF7F0;
+    -fx-border-color: #C9B59B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.feedback-error {
+    -fx-background-color: #F6E6DF;
+    -fx-border-color: #B66B50;
+    -fx-border-width: 1.25px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.feedback-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8E4D36;
+}
+
+.feedback-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #332923;
+}
+
+/* Footer */
+.footer-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #665448;
+}
+
+.footer-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: #964D34;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+}
+
+.footer-link:hover {
+    -fx-text-fill: #332923;
+}
+
+/* Reference Chart Dialog */
+.reference-root {
+    -fx-background-color: #F3EBDD;
+}
+
+.reference-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332923;
+}
+
+.reference-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #665448;
+}
+
+.reference-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #F3EBDD;
+    -fx-border-color: #C9B59B;
+    -fx-border-radius: 6px;
+}
+
+.reference-scroll .viewport {
+    -fx-background-color: #F3EBDD;
+}
+
+.section-heading {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332923;
+}
+
+.reference-cell {
+    -fx-background-color: #FAF7F0;
+    -fx-border-color: #C9B59B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 12px;
+}
+
+.reference-char {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #332923;
+}
+
+.reference-morse {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B66B50;
+}

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.morsecode.translator.MainController"
+            styleClass="root-canvas">
+
+    <!-- Header Section -->
+    <top>
+        <VBox spacing="12" styleClass="header-container">
+            <padding>
+                <Insets top="24" right="28" bottom="16" left="28"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4">
+                    <Label text="MORSE CODE TRANSLATOR" styleClass="app-title"/>
+                    <Label text="Bridging language through dots and dashes" styleClass="app-subtitle"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="4">
+                    <Label text="--  ---  .-.  ...  .    -.-.  ---  -..  ." styleClass="decorative-morse"/>
+                    <Label fx:id="directionBadgeLabel" text="Active Direction: English to Morse" styleClass="direction-indicator"/>
+                </VBox>
+            </HBox>
+
+            <Separator styleClass="editorial-divider"/>
+        </VBox>
+    </top>
+
+    <!-- Main Translation Workspace -->
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="8" right="28" bottom="16" left="28"/>
+            </padding>
+
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <!-- Panel 1: English -> Morse Code -->
+                <VBox fx:id="englishCard" spacing="12" HBox.hgrow="ALWAYS" styleClass="workspace-card">
+                    <padding>
+                        <Insets top="18" right="18" bottom="18" left="18"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="English to Morse Code" styleClass="panel-heading"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="A-Z, 0-9, Punctuation" styleClass="panel-hint"/>
+                    </HBox>
+
+                    <Label text="English Input" styleClass="field-label"/>
+                    <TextArea fx:id="englishInputArea"
+                              promptText="Type English text here (e.g., Hello World 2026!)..."
+                              wrapText="true"
+                              VBox.vgrow="ALWAYS"
+                              styleClass="editorial-textarea"/>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="translateButton"
+                                text="Translate to Morse"
+                                onAction="#handleTranslate"
+                                styleClass="primary-button"/>
+                    </HBox>
+
+                    <Label text="Morse Code Output" styleClass="field-label"/>
+                    <TextArea fx:id="morseOutputArea"
+                              editable="false"
+                              promptText="Translated Morse code will appear here..."
+                              wrapText="true"
+                              VBox.vgrow="ALWAYS"
+                              styleClass="editorial-textarea-output"/>
+                </VBox>
+
+                <!-- Panel 2: Morse Code -> English -->
+                <VBox fx:id="morseCard" spacing="12" HBox.hgrow="ALWAYS" styleClass="workspace-card">
+                    <padding>
+                        <Insets top="18" right="18" bottom="18" left="18"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Morse Code to English" styleClass="panel-heading"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Space = letter, / = word" styleClass="panel-hint"/>
+                    </HBox>
+
+                    <Label text="Morse Code Input" styleClass="field-label"/>
+                    <TextArea fx:id="morseInputArea"
+                              promptText="Enter dots and dashes (e.g., .... . .-.. .-.. --- / .-- --- .-. .-.. -..)..."
+                              wrapText="true"
+                              VBox.vgrow="ALWAYS"
+                              styleClass="editorial-textarea-mono"/>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="decodeButton"
+                                text="Decode to English"
+                                onAction="#handleDecode"
+                                styleClass="primary-button"/>
+                    </HBox>
+
+                    <Label text="English Output" styleClass="field-label"/>
+                    <TextArea fx:id="englishOutputArea"
+                              editable="false"
+                              promptText="Decoded English text will appear here..."
+                              wrapText="true"
+                              VBox.vgrow="ALWAYS"
+                              styleClass="editorial-textarea-output"/>
+                </VBox>
+            </HBox>
+
+            <!-- Action Toolbar -->
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="action-bar">
+                <padding>
+                    <Insets top="12" right="16" bottom="12" left="16"/>
+                </padding>
+
+                <Button fx:id="swapButton" text="Swap" onAction="#handleSwap" styleClass="secondary-button"/>
+                <Button fx:id="copyButton" text="Copy" onAction="#handleCopy" styleClass="secondary-button"/>
+                <Button fx:id="clearButton" text="Clear" onAction="#handleClear" styleClass="secondary-button"/>
+                <Button fx:id="resetButton" text="Reset" onAction="#handleReset" styleClass="secondary-button"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Reference Chart" onAction="#handleOpenReference" styleClass="terracotta-outline-button"/>
+            </HBox>
+
+            <!-- Validation / Status Feedback Banner -->
+            <HBox fx:id="feedbackBanner" alignment="CENTER_LEFT" spacing="10" styleClass="feedback-info">
+                <padding>
+                    <Insets top="10" right="14" bottom="10" left="14"/>
+                </padding>
+                <Label fx:id="feedbackTitleLabel" text="Status" styleClass="feedback-title"/>
+                <Label fx:id="feedbackMessageLabel" text="Ready." wrapText="true" HBox.hgrow="ALWAYS" styleClass="feedback-message"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- Footer Section -->
+    <bottom>
+        <VBox spacing="8" styleClass="footer-container">
+            <padding>
+                <Insets top="0" right="28" bottom="18" left="28"/>
+            </padding>
+            <Separator styleClass="editorial-divider"/>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Two-way International Morse Code Translator built in JavaFX for telegraphy encoding and decoding."
+                       styleClass="footer-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="International Morse Code Reference"
+                           onAction="#handleOpenReference"
+                           styleClass="footer-link"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

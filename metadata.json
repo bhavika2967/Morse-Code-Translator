@@ -1,0 +1,8 @@
+{
+  "name": "Remix Morse Code Translator",
+  "description": "A Warm Editorial / Vintage Modern two-way Morse Code Translator JavaFX desktop application and interactive preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
